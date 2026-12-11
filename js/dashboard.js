@@ -299,6 +299,10 @@ async function startDashboard() {
   try {
     expenses = await loadExpenses();
     hideLoader();
+    expenses = expenses.filter((expense) => {
+      return expense.expense_date.split("-").map(Number)[1] === currentMonth;
+    });
+
     if (expenses.length === 0) {
       showEmptyState();
     } else {
