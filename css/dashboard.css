@@ -182,6 +182,10 @@ button {
   opacity: 0.8;
 }
 
+.desktop-notice {
+  display: none;
+}
+
 @keyframes loading {
   0% {
     transform: translate(-50%, -50%) rotate(0deg);
@@ -191,7 +195,7 @@ button {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 1024px) {
   #addExpense {
     position: fixed;
     bottom: 3%;
@@ -406,5 +410,38 @@ button {
     flex-shrink: 0;
     white-space: nowrap;
     margin-left: 10px;
+  }
+}
+
+@media (min-width: 1025px) {
+  .desktop-notice {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: #f3f4fa;
+    text-align: center;
+  }
+
+  .desktop-notice-card {
+    width: min(100%, 480px);
+    padding: 36px;
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 3px 3px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  .desktop-notice h1 {
+    margin-bottom: 12px;
+    color: #00685f;
+    font-size: 24px;
+  }
+
+  .desktop-notice p {
+    color: #5b6470;
+    line-height: 1.6;
   }
 }
