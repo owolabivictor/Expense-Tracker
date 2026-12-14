@@ -141,7 +141,6 @@ export function showEmptyState() {
 
 export function removeEmptyState() {
   document.getElementById("empty-expenses").style.display = "none";
-  document.querySelector(".spending-limit").style.display = "flex";
   document.querySelector(".category").style.display = "block";
   document.querySelector(".expense-container").style.display = "block";
   document.getElementById("addExpense").style.display = "flex";
