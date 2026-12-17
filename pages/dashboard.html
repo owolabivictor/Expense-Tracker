@@ -101,9 +101,21 @@
       </div>
     </main>
     <div id="fetch-error">
-      <i class="fa-solid fa-exclamation-triangle"></i>
-      <h3>Could not load expenses!</h3>
-      <button id="try-again">Try again</button>
+      <div class="error-icon">
+        <i class="fa-solid fa-cloud-arrow-down"></i>
+      </div>
+
+      <h3>We couldn't load your expenses</h3>
+
+      <p>
+        Something interrupted the connection. Your expenses are safe. Please try
+        again.
+      </p>
+
+      <button id="try-again">
+        <i class="fa-solid fa-rotate-right"></i>
+        Try again
+      </button>
     </div>
 
     <div class="sheet-overlay" id="sheet-overlay">
