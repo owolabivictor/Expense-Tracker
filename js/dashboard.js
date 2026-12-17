@@ -9,8 +9,7 @@ import {
   hideLoader,
   displayError,
 } from "./ui.js";
-import { getSession, clearSession } from "./session.js";
-import { SUPABASE_URL, SUPABASE_KEY } from "./config.js";
+import { getSession, clearSession, authFetch } from "./session.js";
 
 const categoryContainer = document.querySelector(".category-list");
 const expenseList = document.querySelector(".expense-list");
@@ -257,13 +256,11 @@ form.addEventListener("submit", async (e) => {
 
 // Send one new expense to the database and return the saved row
 async function saveExpense(expense) {
-  const response = await fetch(`${SUPABASE_URL}/rest/v1/expenses`, {
+  let response = await authFetch("/rest/v1/expenses", {
     method: "POST",
     headers: {
-      apikey: SUPABASE_KEY, // gate pass
-      Authorization: `Bearer ${session.accessToken}`, // your ID card
       "Content-Type": "application/json",
-      Prefer: "return=representation", // asks Supabase to send the saved row back
+      Prefer: "return=representation",
     },
     body: JSON.stringify(expense),
   });
@@ -278,14 +275,8 @@ async function saveExpense(expense) {
 
 async function loadExpenses() {
   showLoader();
-  const response = await fetch(
-    `${SUPABASE_URL}/rest/v1/expenses?select=*&order=expense_date.desc`,
-    {
-      headers: {
-        apikey: SUPABASE_KEY,
-        Authorization: `Bearer ${session.accessToken}`,
-      },
-    },
+  const response = await authFetch(
+    "/rest/v1/expenses?select=*&order=expense_date.desc",
   );
 
   if (!response.ok) {
@@ -311,7 +302,6 @@ async function startDashboard() {
   } catch (error) {
     hideLoader();
     displayError();
-    console.log(error);
   }
 }
 

@@ -1,4 +1,5 @@
 import { SUPABASE_URL, SUPABASE_KEY } from "./config.js";
+import { displayError } from "./ui.js";
 
 export function saveSession(data) {
   const session = {
@@ -37,7 +38,13 @@ export async function refreshSession() {
     },
   );
 
-  if (!response.ok) throw new Error("Could not refresh session");
+  if (!response.ok) {
+    if (response.status === 400 || response.status === 401) {
+      throw new Error("Session expired");
+    }
+
+    throw new Error("Session refresh failed");
+  }
 
   const data = await response.json();
   saveSession(data); // the old refresh token is dead now, so save the new one
@@ -59,8 +66,18 @@ export async function authFetch(path, options = {}) {
   let response = await send();
 
   if (response.status === 401) {
-    await refreshSession(); // throws if the refresh token is no good
-    response = await send(); // retry once with the new card
+    try {
+      await refreshSession(); // throws if the refresh token is no good
+
+      response = await send(); // retry once with the new card
+    } catch (error) {
+      if (error.message === "Session refresh failed") {
+        displayError();
+      } else {
+        clearSession();
+        window.location.replace("../index.html");
+      }
+    }
   }
 
   return response;
