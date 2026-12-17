@@ -71,9 +71,7 @@ export async function authFetch(path, options = {}) {
 
       response = await send(); // retry once with the new card
     } catch (error) {
-      if (error.message === "Session refresh failed") {
-        displayError();
-      } else {
+      if (error.message === "Session expired") {
         clearSession();
         window.location.replace("../index.html");
       }
